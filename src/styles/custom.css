@@ -1,0 +1,51 @@
+/* 站点少量定制：中文正文排版 + 一点资产配置主题色 */
+
+:root {
+  --sl-font: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --sl-font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace;
+  --sl-color-accent-low: #0d2b3e;
+  --sl-color-accent: #1a6d94;
+  --sl-color-accent-high: #a8d8ea;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #d6eef6;
+  --sl-color-accent: #10668c;
+  --sl-color-accent-high: #093a4f;
+}
+
+/* 中文长正文行高略放宽，段落间距更松 */
+.sl-markdown-content {
+  line-height: 1.85;
+}
+
+.sl-markdown-content p,
+.sl-markdown-content li {
+  letter-spacing: 0.01em;
+}
+
+.sl-markdown-content p + p {
+  margin-top: 1rem;
+}
+
+/* 长文表格不撑破版心 */
+.sl-markdown-content table {
+  display: block;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+/* 公式溢出时横向滚动 */
+.sl-markdown-content .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.5rem;
+}
+
+/* 引用块用于“结论/警示” */
+.sl-markdown-content blockquote {
+  border-inline-start: 3px solid var(--sl-color-accent);
+  background: var(--sl-color-gray-7, transparent);
+  padding-inline: 1rem;
+  color: var(--sl-color-gray-2);
+}

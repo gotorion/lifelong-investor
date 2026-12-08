@@ -1,0 +1,41 @@
+---
+title: 终身投资者
+description: 一份写给自己的投资手册：资产配置、估值与财报、案例复盘、工具与方法。
+template: splash
+hero:
+  tagline: 把每一次判断写下来，让它在几年后仍然经得起复读。这里不是荐股的地方，是给自己攒一套可以反复查阅、持续修订的投资手册。
+  actions:
+    - text: 从「怎么用这份手册」开始
+      link: /start/怎么用/
+      icon: right-arrow
+    - text: 看我的投资原则
+      link: /start/投资原则/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<CardGrid>
+  <Card title="资产配置" icon="setting">
+    仓位、再平衡、风险预算。决定长期收益的不是选股，是钱怎么分。
+    [进入](/资产配置/)
+  </Card>
+  <Card title="估值与财报" icon="document">
+    读财报的固定清单、估值区间、护城河判断。把主观感觉换成可复核的依据。
+    [进入](/估值与财报/)
+  </Card>
+  <Card title="案例复盘" icon="open-book">
+    已做过的决策，无论盈亏。记录当时看到了什么、漏掉了什么。
+    [进入](/案例复盘/)
+  </Card>
+  <Card title="工具与方法" icon="pencil">
+    复利与回测的计算、检查表、跟踪模板。让工具替记忆干活。
+    [进入](/工具与方法/)
+  </Card>
+</CardGrid>
+
+## 这个站怎么组织
+
+每条主题下是若干篇独立笔记，按加入时间排列。写新笔记就是新建一个 `.md` 文件放进对应目录，侧边栏自动出现，不用改任何配置。
+
+笔记只分两种用途：**手册条**（长期有效、会反复修订的规则与方法）和**复盘条**（一次性记录，写完基本不动）。前者攒的是方法，后者攒的是样本。
