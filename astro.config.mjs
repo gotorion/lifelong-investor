@@ -6,11 +6,13 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import { unified } from '@astrojs/markdown-remark';
 
-// 部署后改成自己的域名，例如 'https://invest.example.com'
+// 部署信息由 CI 注入（GitHub Pages 项目站需带子路径）；本地默认留空，访问根路径即可
 const site = process.env.SITE_URL || 'http://localhost:4321';
+const base = process.env.BASE_PATH || '/lifelong-investor';
 
 export default defineConfig({
   site,
+  base,
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath],
@@ -33,8 +35,8 @@ export default defineConfig({
       favicon: '/favicon.svg',
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/' }],
       head: [
-        // KaTeX 样式：公式在构建时渲染成 HTML，这里只需补上对应 CSS
-        { tag: 'link', attrs: { rel: 'stylesheet', href: '/katex/katex.min.css' } },
+        // KaTeX 样式：构建时已渲染成 HTML，这里只补 CSS。路径要带 base，否则部署在子路径下 404
+        { tag: 'link', attrs: { rel: 'stylesheet', href: `${base.replace(/\/$/, '')}/katex/katex.min.css` } },
       ],
       customCss: ['./src/styles/custom.css'],
       sidebar: [

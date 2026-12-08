@@ -1,12 +1,12 @@
 # 终身投资者
 
-个人投资手册站。Astro + Starlight 构建，Markdown 写作，Cloudflare Pages 部署并加访问控制。
+个人投资手册站。Astro + Starlight 构建，Markdown 写作，GitHub Pages 自动部署。
 
 ## 本地开发
 
 ```bash
 npm install
-npm run dev        # http://localhost:4321
+npm run dev        # http://localhost:4321/lifelong-investor/
 ```
 
 ## 写作
@@ -28,28 +28,26 @@ npm run preview
 
 `main` 分支推送会触发 GitHub Actions 的 `build-check`。
 
-## 部署与私有化
+## 部署（GitHub Pages）
 
-内容本身是公开 HTML，访问控制由托管层负责。两条路线，二选一。
+推送到 `main` 会触发 `.github/workflows/deploy.yml` 自动构建并发布到 GitHub Pages。
 
-### 路线 A：Cloudflare Access（推荐，免费 50 席）
+仓库设置里把 Pages 的 Source 选为 **GitHub Actions**，并在 Actions 变量里配：
 
-1. 仓库推 GitHub，Cloudflare Pages 连仓库，构建命令 `npm run build`，输出目录 `dist`，Node 版本读 `.node-version`。
-2. 删除 `functions/_middleware.js`（Access 在边缘拦截，不需要 Basic Auth）。
-3. Zero Trust → Access → Applications 建自托管应用，绑自定义域名，策略按邮箱白名单。
-4. 保护范围写 `/*`，站内搜索索引一并挡住。
+| 变量 | 值 |
+| --- | --- |
+| `SITE_URL` | `https://gotorion.github.io` |
+| `BASE_PATH` | `/lifelong-investor` |
 
-### 路线 B：Pages Functions + Basic Auth（无人数上限）
+项目站部署在 `/lifelong-investor/` 子路径下，所以 `base` 必须设。本地开发默认也用这个 `base`，访问 http://localhost:4321/lifelong-investor/。
 
-1. 保留 `functions/_middleware.js`。
-2. Pages 项目环境变量设 `BASIC_USER`、`BASIC_PASS`，Production 和 Preview 都要设。
-3. 本地验证：`printf 'BASIC_USER=me\nBASIC_PASS=x\n' > .dev.vars`，再 `npx wrangler pages dev dist --env-file .dev.vars`。
+域名：绑自定义域名后，把 `BASE_PATH` 删掉或改为 `/`，`SITE_URL` 改成新域名。
 
-未设这两个变量时中间件直接放行，`astro dev` / `astro preview` 不受影响。
+## 关于访问控制
 
-## 域名
+GitHub Pages 的免费版只能对 **公开仓库** 发布，且没有内置访问控制。仓库目前公开，内容随之公开。需要限制来访时再换 Cloudflare Pages 并加 Access/Basic Auth（`functions/_middleware.js` 已准备，切换时保留即可）。
 
-部署后在 Pages 绑定自定义域名，并把 `astro.config.mjs` 顶部 `site` 换成正式域名，或设环境变量 `SITE_URL`。
+注意：GitHub Pages **不支持** Pages Functions，`functions/` 目录在 Pages 部署时不生效，属于未启用的配置，保留无害。
 
 ## 结构
 
