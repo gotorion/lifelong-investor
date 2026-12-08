@@ -10,7 +10,6 @@ permissions:
   pages: write
   id-token: write
 
-# 同一时间只跑一个部署，取消排队中的旧任务，但不打断正在发布的那次
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -18,8 +17,16 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # 仓库是 sha256 对象格式，actions/checkout 尚不支持，故下方手工 clone
+      GIT_DEFAULT_HASH: sha256
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout (sha256-safe)
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth=1 origin "refs/heads/${GITHUB_REF_NAME}"
+          git checkout -q FETCH_HEAD
       - uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
